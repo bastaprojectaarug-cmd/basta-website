@@ -178,7 +178,21 @@ a:hover { color: var(--forest-deep); }
 
 .header-donate { display: none; }
 
+/* Secondary links: in the drawer on phones, in a slim row on computers */
+.utility-nav {
+  display: none;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--sage);
+}
+.utility-nav a { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+.utility-nav a:hover { color: var(--forest); text-decoration: underline; }
+.utility-nav a[aria-current="page"] { color: var(--forest); font-weight: 700; }
+
 @media (min-width: 62rem) {
+  .utility-nav { display: flex; }
   .desktop-nav { display: flex; }
   .header-donate { display: inline-flex; }
   .menu-toggle { display: none; }
