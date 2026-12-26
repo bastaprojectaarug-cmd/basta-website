@@ -46,6 +46,26 @@
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   }
 
+  /* "More" dropdown: tap to open; closes on a second tap, an outside tap, Escape or tabbing away */
+  const moreBtn = document.getElementById('more-toggle');
+  const moreMenu = document.getElementById('more-menu');
+  if (moreBtn && moreMenu) {
+    const setMore = open => {
+      moreBtn.setAttribute('aria-expanded', String(open));
+      moreMenu.hidden = !open;
+    };
+    const box = moreBtn.parentElement;
+    moreBtn.addEventListener('click', () => setMore(moreMenu.hidden));
+    document.addEventListener('click', e => { if (!box.contains(e.target)) setMore(false); });
+    box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) setMore(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !moreMenu.hidden) {
+        setMore(false);
+        moreBtn.focus();
+      }
+    });
+  }
+
   /* Donate demo calculator */
   const give = document.getElementById('give');
   function getAmount() {
