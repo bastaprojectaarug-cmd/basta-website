@@ -913,3 +913,10 @@ main.swap { animation: soft 0.35s ease-out; }
   .btn:hover, .btn:active, .card:hover, .partner-tile:hover, .card:hover .card-media img, .gallery-item:hover img, .section-link:hover svg { transform: none; }
 }
 @media print { .reveal, .away * { opacity: 1 !important; } }
+/* Top section: smooth zoom while scrolling (--zoom is 0 at the top, 1 once scrolled past) */
+.hero-photo > img { scale: calc(1 + var(--zoom, 0) * 0.22); }
+.hero-copy { scale: calc(1 - var(--zoom, 0) * 0.1); transform-origin: left center; }
+.page-head { overflow: hidden; }
+.page-head-grid > :first-child { scale: calc(1 - var(--zoom, 0) * 0.1); transform-origin: left center; }
+.page-head .media-frame { scale: calc(1 + var(--zoom, 0) * 0.12); }
+@media print { main > :first-child { --zoom: 0 !important; } }
