@@ -203,3 +203,20 @@
     el => el.classList.remove('away'),
     el => el.classList.add('away'));
 })();
+/* Top section of each page: zooms smoothly with scrolling, in going down and back out going up */
+(() => {
+  const top = document.querySelector('main > :first-child');
+  if (!top || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let now = 0, frame = 0;
+  const step = () => {
+    const target = Math.min(1, Math.max(0, window.scrollY / (top.offsetHeight || 1)));
+    now += (target - now) * 0.12;
+    if (Math.abs(target - now) < 0.002) now = target;
+    top.style.setProperty('--zoom', now.toFixed(4));
+    frame = now === target ? 0 : requestAnimationFrame(step);
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', wake);
+  wake();
+})();
