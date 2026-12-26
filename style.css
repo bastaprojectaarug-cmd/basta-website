@@ -854,3 +854,39 @@ legend { font-weight: 700; font-size: 0.95rem; color: var(--forest); margin-bott
   body { background: #fff; color: #000; }
   .letter-box { border: 1px solid #000; box-shadow: none; }
 }
+
+/* Animations only: no colour, layout or content changes */
+.btn { transition: background 0.15s ease, border-color 0.15s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn:active { transform: scale(0.97); }
+.card, .partner-tile { transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease; }
+.card:hover { transform: translateY(-4px); }
+.partner-tile:hover { transform: translateY(-3px); }
+.card-media, .gallery-item { overflow: hidden; }
+.card-media img, .gallery-item img { transition: transform 0.5s ease; }
+.card:hover .card-media img, .gallery-item:hover img { transform: scale(1.04); }
+.photo-cap, .gallery-item figcaption { position: relative; }
+.section-link svg { transition: transform 0.2s ease; }
+.section-link:hover svg { transform: translateX(4px); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes soft { from { opacity: 0.2; } }
+@keyframes settle { from { transform: scale(1.08); } }
+@keyframes grow { from { transform: scaleX(0); } }
+.hero-photo > img { animation: settle 1.8s ease-out backwards; }
+.hero-copy > *, .page-head-grid > *, .page-head > :not(.page-head-grid) { animation: rise 0.7s ease-out backwards; }
+.hero-copy > :nth-child(2), .page-head-grid > :nth-child(2) { animation-delay: 0.12s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.24s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.36s; }
+.wa-fab { animation: rise 0.6s ease-out 0.6s backwards; }
+.mobile-drawer:not([hidden]) { animation: drop 0.25s ease-out; }
+details[open] > :not(summary) { animation: drop 0.3s ease-out; }
+main.swap { animation: soft 0.35s ease-out; }
+.reveal { opacity: 0; }
+.reveal.in { opacity: 1; animation: rise 0.6s ease-out backwards; }
+.reveal.in .bar-fill { transform-origin: left; animation: grow 1s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .btn:hover, .btn:active, .card:hover, .partner-tile:hover, .card:hover .card-media img, .gallery-item:hover img, .section-link:hover svg { transform: none; }
+}
+@media print { .reveal { opacity: 1; } }
