@@ -882,6 +882,7 @@ legend { font-weight: 700; font-size: 0.95rem; color: var(--forest); margin-bott
 .mobile-drawer:not([hidden]) { animation: drop 0.25s ease-out; }
 details[open] > :not(summary) { animation: drop 0.3s ease-out; }
 main.swap { animation: soft 0.35s ease-out; }
+.away.hero-photo > img, .away :is(.hero-copy > *, .page-head-grid > *), .away.page-head > :not(.page-head-grid) { animation: none; opacity: 0; }
 .reveal { opacity: 0; }
 .reveal.in { opacity: 1; animation: rise 0.6s ease-out backwards; }
 .reveal.in .bar-fill { transform-origin: left; animation: grow 1s ease-out backwards; }
@@ -889,4 +890,4 @@ main.swap { animation: soft 0.35s ease-out; }
   *, *::before, *::after { animation: none !important; }
   .btn:hover, .btn:active, .card:hover, .partner-tile:hover, .card:hover .card-media img, .gallery-item:hover img, .section-link:hover svg { transform: none; }
 }
-@media print { .reveal { opacity: 1; } }
+@media print { .reveal, .away * { opacity: 1 !important; } }
