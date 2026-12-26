@@ -50,6 +50,7 @@
   const moreBtn = document.getElementById('more-toggle');
   const moreMenu = document.getElementById('more-menu');
   if (moreBtn && moreMenu) {
+    moreBtn.dataset.bound = '1';
     const setMore = open => {
       moreBtn.setAttribute('aria-expanded', String(open));
       moreMenu.hidden = !open;
