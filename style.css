@@ -926,3 +926,9 @@ main.swap { animation: soft 0.35s ease-out; }
 .page-head-grid > :first-child { scale: calc(1 - var(--zoom, 0) * 0.1); transform-origin: left center; }
 .page-head .media-frame { scale: calc(1 + var(--zoom, 0) * 0.12); }
 @media print { main > :first-child { --zoom: 0 !important; } }
+/* Header menu: smooth zoom in under the cursor, zoom out when it leaves */
+.site-header .brand, .desktop-nav > a, .more-toggle { transition: scale 0.3s ease, color 0.15s ease, border-color 0.15s ease; }
+.header-actions .lang-btn { transition: scale 0.3s ease, background 0.15s ease, border-color 0.15s ease; }
+.header-actions .header-donate { transition: scale 0.3s ease, background 0.15s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+.desktop-nav > a:hover, .desktop-nav > a:focus-visible, .more-toggle:hover, .more-toggle:focus-visible { scale: 1.2; }
+.site-header .brand:hover, .header-actions .lang-btn:hover, .header-actions .header-donate:hover { scale: 1.1; }
