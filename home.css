@@ -1,0 +1,106 @@
+/* New homepage look. Scoped to body.home so other pages are untouched. */
+body.home { --cream:var(--paper); --sun:var(--leaf); --coral:var(--leaf); --coral-deep:var(--forest); --night:var(--forest); background:var(--cream); }
+.home :is(h1,h2,h3,.stat-num) { font-family:"Segoe UI Black","Segoe UI",system-ui,sans-serif; font-weight:900; letter-spacing:-.02em; }
+[data-lang="hi"] .home :is(h1,h2,h3,.stat-num) { font-family:"Nirmala UI",sans-serif; letter-spacing:0; }
+.home .btn { border-radius:99px; padding:.85rem 1.6rem; }
+.home .band { padding-block:clamp(3.5rem,7vw,6.5rem); }
+.home .band.alt { background:var(--cream); border:0; }
+.home .section-head h2 { font-size:clamp(2.1rem,4.6vw,3.5rem); }
+.home .section-head h2::after { content:""; display:block; width:4.5rem; height:.5rem; border-radius:9px; background:var(--coral); margin-top:.6rem; }
+.home .card { border:0; border-radius:28px; box-shadow:0 14px 40px rgba(10,61,38,.10); }
+
+/* 1. Top banner: words left, arched photo right */
+.home .hero-photo { background:var(--cream); display:grid; gap:2.5rem; min-height:0; padding-block:clamp(2.5rem,6vw,5rem) clamp(6rem,9vw,8rem); }
+.home .hero-photo::after { content:none; }
+.home .hero-photo::before { content:""; position:absolute; right:-9rem; top:-10rem; width:34rem; height:34rem; border-radius:50%; background:var(--sun); }
+.home .hero-copy { max-width:40rem; color:var(--ink); scale:none; }
+.home .hero-copy h1 { color:var(--night); font-size:clamp(2.8rem,6.4vw,5.4rem); line-height:1.02; margin-bottom:1.1rem; }
+[data-lang="hi"] .home .hero-copy h1 { line-height:1.3; }
+.home .hero-copy .kicker { color:var(--coral-deep); }
+.home .hero-copy .lead { color:var(--ink); font-size:clamp(1.15rem,2vw,1.4rem); }
+.home .hero-copy .btn.on-dark { background:var(--coral-deep); border-color:var(--coral-deep); color:#fff; }
+.home .hero-copy .btn.ghost-dark { background:transparent; border-color:var(--night); color:var(--night); }
+.home .hero-copy a[href="evidence.html"] { color:var(--night)!important; font-weight:700; }
+.home .hero-photo > img { position:relative; inset:auto; width:100%; height:clamp(20rem,42vw,35rem); border-radius:999px 999px 32px 32px; box-shadow:18px 18px 0 var(--night); scale:none; animation:none; z-index:1; order:2; }
+.home .hero-credit { position:static; grid-column:1/-1; justify-self:end; order:3; background:none; color:var(--muted); margin-top:-1.4rem; }
+@media (min-width:56rem) {
+  .home .hero-photo { grid-template-columns:1.1fr .9fr; align-items:center; }
+  .home .hero-copy { grid-column:1; grid-row:1; }
+  .home .hero-photo > img { grid-column:2; grid-row:1; }
+}
+
+/* 2. Figures: coloured cards that overlap the banner */
+.home .stats-band { background:none; color:var(--ink); padding-block:0; margin-top:-4rem; position:relative; z-index:3; }
+.home .stats-grid { gap:1rem; }
+.home .stat-item { border:0; border-radius:26px; padding:1.5rem 1.4rem; background:var(--night); box-shadow:0 14px 34px rgba(10,61,38,.16); }
+.home .stat-item:nth-child(2) { background:var(--sun); }
+.home .stat-item:nth-child(3) { background:var(--coral-deep); }
+.home .stat-item:nth-child(4) { background:#fff; }
+.home .stat-num { font-size:clamp(2rem,4.4vw,3.6rem); color:#fff; }
+.home .stat-label { color:#fff; font-weight:600; }
+.home .stat-item:nth-child(even) :is(.stat-num,.stat-label) { color:var(--night); }
+.home .stats-note { color:var(--muted); }
+
+/* 3. The problem: large alternating rows */
+.home .s-problem .grid { grid-template-columns:1fr; gap:2rem; }
+.home .s-problem .card-body { justify-content:center; padding:clamp(1.6rem,4vw,3.5rem); }
+.home .s-problem h3 { font-size:clamp(1.7rem,3.2vw,2.6rem); color:var(--coral-deep); }
+.home .s-problem .card-body p { font-size:clamp(1.1rem,2vw,1.5rem); line-height:1.5; }
+@media (min-width:48rem) {
+  .home .s-problem .card { flex-direction:row; }
+  .home .s-problem .card > * { flex:1 1 50%; min-width:0; }
+  .home .s-problem .card:nth-child(even) { flex-direction:row-reverse; }
+}
+
+/* 4. How we work: dark timeline with big numbers */
+.home .band.s-how { background:var(--night); }
+.home .s-how :is(h2,.section-head p) { color:#fff; }
+.home .s-how .card { background:transparent; box-shadow:none; border-top:4px solid var(--sun); border-radius:0; padding:1.4rem 0; }
+.home .s-how :is(h3,p) { color:#fff; }
+.home .s-how .step-num { background:var(--sun); color:var(--night); width:4.2rem; height:4.2rem; border-radius:50%; display:grid; place-items:center; font-size:1.4rem; }
+
+/* 5. Projects: tall photo tiles with words on the picture */
+.home .s-projects .card { position:relative; min-height:27rem; background:var(--night); }
+.home .s-projects .card-media { position:absolute; inset:0; }
+.home .s-projects .card-media img { height:100%; aspect-ratio:auto; }
+.home .s-projects .card-body { position:relative; margin-top:auto; flex:0; padding-top:5rem; background:linear-gradient(transparent,rgba(5,30,19,.93) 42%); }
+.home .s-projects :is(h3,.card-body p) { color:#fff; }
+.home .s-projects .photo-cap { position:absolute; top:.8rem; left:.8rem; border:0; border-radius:99px; background:rgba(255,255,255,.9); }
+@media (min-width:58rem) { .home .s-projects .card:nth-child(even) { translate:0 2.5rem; } .home .s-projects { padding-bottom:8rem; } }
+
+/* 6. Stories: coloured quote cards */
+.home .band.s-stories { background:var(--sun); }
+.home .s-stories h3 { font-size:1.7rem; line-height:1.25; }
+.home .s-stories h2::after { background:var(--night); }
+.home .s-stories .card:nth-child(2) { background:var(--night); }
+.home .s-stories .card:nth-child(2) :is(h3,.card-body p) { color:#fff; }
+.home .s-stories .card:nth-child(2) .card-media { background:var(--sage-soft); }
+.home .s-stories .card-media img { aspect-ratio:2/1; }
+
+/* 7. Supporters: round pills */
+.home .s-support { padding-block:3.5rem; }
+.home .partner-tile { border-radius:99px; border:2px solid var(--night); background:transparent; }
+
+/* 8. News: compact rows */
+.home .band.s-news { background:#fff; }
+.home .s-news .grid { grid-template-columns:1fr; gap:0; }
+.home .s-news .card { flex-direction:row; box-shadow:none; border-radius:0; border-bottom:2px solid var(--line); padding:1.2rem 0; align-items:center; }
+.home .s-news .card-media { flex:0 0 clamp(7rem,22vw,16rem); border-radius:18px; overflow:hidden; }
+.home .s-news .photo-cap { font-size:.6rem; line-height:1.3; padding:.25rem .4rem; }
+.home .s-news h3 { font-size:clamp(1.05rem,2.4vw,1.8rem); }
+
+/* 9. Closing call: rounded coral panel */
+.home .cta-strip { background:var(--coral-deep); margin:clamp(1rem,4vw,3.5rem) var(--gutter); border-radius:36px; padding-inline:1.5rem; }
+.home .cta-strip h2 { font-size:clamp(2rem,4.4vw,3.4rem); }
+.home .cta-strip p { color:#fff; }
+.home .cta-strip .btn.on-dark { color:var(--coral-deep); }
+
+/* Green only: text and contrast on the darker fills */
+.home .stat-item:nth-child(2) { background:var(--leaf); }
+.home .stat-item:nth-child(2) :is(.stat-num,.stat-label) { color:#fff; }
+.home .stat-item:nth-child(3) { background:var(--forest-deep); }
+.home .s-how h2::after { background:var(--sage); }
+.home .s-how .card { border-top-color:var(--sage); }
+.home .s-how .step-num { background:var(--sage); color:var(--forest); }
+.home .band.s-stories { background:var(--sage); }
+@media (max-width:55.99rem) { .home .hero-photo::before { display:none; } }
